@@ -15,7 +15,7 @@ static CampusCompass makeCompass() {
 TEST_CASE("Incorrect commands are rejected", "[invalid]") {
     string input = R"(8
 insert "A1" 44467874 1 1 COP3530
-insert "Angel" 44467874 1 1 COP3530
+insert "Angel" 4446874 1 1 COP3530
 insert "Angel" 44467874 1 1 cop3530
 insert "Angel" 44467874 1 2 COP3530
 insert "Angel" 44467874 1 7 COP3530 COP3502 COP3503 COP3504 COT3100 CDA3101 MAC2311
@@ -151,7 +151,7 @@ PHY2048: 20
     REQUIRE(compass.RunInput(reopenEdge) == expectedReopened);
 }
 
-// Extra: printStudentZone and isConnected on the same scenario.
+// Required test 5: printStudentZone and isConnected on the same scenario.
 TEST_CASE("printStudentZone and isConnected", "[zone]") {
     CampusCompass compass = makeCompass();
     string input = R"(5
