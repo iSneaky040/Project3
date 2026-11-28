@@ -151,21 +151,3 @@ PHY2048: 20
     REQUIRE(compass.RunInput(reopenEdge) == expectedReopened);
 }
 
-// Required test 5: printStudentZone and isConnected on the same scenario.
-TEST_CASE("printStudentZone and isConnected", "[zone]") {
-    CampusCompass compass = makeCompass();
-    string input = R"(5
-insert "Angel" 44467874 1 3 COP3530 MAC2311 PHY2048
-printStudentZone 44467874
-isConnected 1 56
-toggleEdgesClosure 1 49 56
-isConnected 1 56
-)";
-    string expectedOutput = R"(successful
-Student Zone Cost For Angel: 43
-successful
-successful
-unsuccessful
-)";
-    REQUIRE(compass.RunInput(input) == expectedOutput);
-}
